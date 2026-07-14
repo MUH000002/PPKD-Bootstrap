@@ -1,0 +1,247 @@
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.body-0 {
+  position: relative;
+  background-color: black !important;
+}
+
+.fontclr {
+  color: white;
+}
+
+.parallax {
+  background-image: url(image/n3.webp);
+  height: 300px;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.parallax-2 {
+  background-image: url(image/p1.jpg);
+  height: 500px;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.counter {
+  font-weight: bold;
+  animation: count 4s forwards ease-in-out;
+  counter-reset: num var(--num);
+}
+
+.counter-item {
+  font-weight: bold;
+  animation: count var(--time, 3s) forwards ease-out;
+  counter-reset: num var(--num);
+}
+
+.counter-item::before {
+  content: counter(num);
+}
+
+.counter-item::after {
+  content: "+";
+}
+
+@keyframes count {
+  to {
+    --num: var(--target);
+  }
+}
+
+/*.carousel-item img {
+  height: 90vh;
+  object-fit: cover;
+}*/
+
+.box-team-1 {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  text-align: center;
+  background-color: #4f46e5;
+  color: white;
+}
+
+.box-team-2 {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  text-align: center;
+  background-color: #0ea5e9;
+  color: white;
+}
+
+.box-team-3 {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  text-align: center;
+  background-color: #10b981;
+  color: white;
+}
+
+.box-team-4 {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  text-align: center;
+  background-color: #ffc107;
+  color: white;
+}
+
+/* @font-face {
+  font-family: monserrat;
+  /* src: url(); 
+} */
+
+.bgrn {
+  background-color: aliceblue;
+}
+
+.box::shadow {
+  box-shadow: inset;
+}
+/* button {
+  background-color: black !important;
+} */
+
+/* button:hover {
+  box-shadow: inset 3px 3px 0px 0px rgba(0, 0, 0, 0.5) !important;
+  color: black !important;
+  background: white !important;
+  border: none;
+} */
+
+/* .float-shadow {
+  display: inline-block;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.float-shadow-hover,
+.float-shadow-focuse,
+.float-shadow-active {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+} */
+
+.gap {
+  gap: 50px;
+}
+
+#btn-back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  z-index: 1000;
+}
+
+/*Opt-in to customizable select*/
+select,
+select::picker(select) {
+  appearance: base-select;
+}
+
+select {
+  border: none;
+  background: white;
+  width: 100%;
+  position: relative;
+  margin: 0 auto;
+
+  &::picker-icon {
+    display: none;
+  }
+}
+
+.button-selectbox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px;
+  border-radius: 15px;
+  background: light-dark(white, #333);
+  border: 2px solid transparent;
+  transition: border 0.3s ease;
+}
+
+.monster-select:open .button-selectbox {
+  border-color: light-dark(#8a2be2, violet);
+}
+
+selectedcontent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+selectedcontent img,
+option img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.arrow {
+  width: 10px;
+  height: 10px;
+  margin-right: 0.5rem;
+  border-left: 2px solid #333;
+  border-bottom: 2px solid #333;
+  transform: rotate(-45deg);
+  transition: transform 0.3 ease;
+}
+
+.monster-select:open .arrow {
+  transform: rotate(135deg);
+}
+
+/*styling the popover part*/
+.monster-select::picker(select) {
+  width: 250px;
+  margin: 0.5rem 0;
+  padding: 10px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  background: light-dark(white #333);
+}
+
+option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  p {
+    font-size: 80%;
+    color: light-dark(gray, lightgray);
+  }
+
+  &::checkmark {
+    display: none;
+  }
+}
+
+option:hover {
+  background-color: light-dark(#f0e6ff, #7d126f);
+}
